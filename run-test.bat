@@ -35,9 +35,9 @@ REM ============================================================
 REM  Defaults (override with args)
 REM ============================================================
 set "DEFAULT_RATE=1000"
-set "DEFAULT_DURATION=10s"
-set "DEFAULT_THREADS=2"
-set "DEFAULT_CONNECTIONS=200"
+set "DEFAULT_DURATION=30s"
+set "DEFAULT_THREADS=4"
+set "DEFAULT_CONNECTIONS=300"
 
 REM Podman host alias for reaching ports published on the host:
 set "DEFAULT_URL=http://host.containers.internal:8080/work"
