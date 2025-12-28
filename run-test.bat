@@ -186,7 +186,7 @@ REM ===== Step 3: run wrk2 =====
 call :step 3 "Running wrk2 (traffic generation)"
 call :info "Command:"
 echo   podman run --rm %DEFAULT_WRK_IMAGE% -t%THREADS% -c%CONNECTIONS% -d%DURATION% -R%RATE% --latency %DEFAULT_URL%
-call :info "Output -> %OUTDIR%\wrk2_output.txt"
+call :info "Output to %OUTDIR%\wrk2_output.txt"
 call :pause_if_needed
 
 podman run --rm %DEFAULT_WRK_IMAGE% -t%THREADS% -c%CONNECTIONS% -d%DURATION% -R%RATE% --latency %DEFAULT_URL% > "%OUTDIR%\wrk2_output.txt"
@@ -201,7 +201,7 @@ timeout /t 3 /nobreak >nul
 
 REM ===== Step 4: snapshot access log =====
 call :step 4 "Capturing HAProxy access log for this run"
-call :info "Copying %ACCESS_LOG_PATH% -> %OUTDIR%\haproxy_access.log"
+call :info "Copying %ACCESS_LOG_PATH% to %OUTDIR%\haproxy_access.log"
 call :pause_if_needed
 
 if not exist "%ACCESS_LOG_PATH%" (
