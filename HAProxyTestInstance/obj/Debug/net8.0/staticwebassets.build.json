@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "vHQLdtlWFS5oxm1JLjtkqK4X5FiVchEA2Cmhuznw1x8=",
+  "Source": "HAProxyTestInstance",
+  "BasePath": "_content/HAProxyTestInstance",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

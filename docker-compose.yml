@@ -1,0 +1,73 @@
+x-backend-common: &backend_common
+  build:
+    context: ./HAProxyTestInstance
+  expose:
+    - "8080"
+  environment:
+    - DELAY_PROFILE_MS=80,80,80,80,80
+    - JITTER_MS=15
+    - ERROR_RATE_PCT=0
+  networks:
+    - lbnet
+
+services:
+  backend1:
+    <<: *backend_common
+    container_name: backend1
+    hostname: backend1
+  backend2:
+    <<: *backend_common
+    container_name: backend2
+    hostname: backend2
+  backend3:
+    <<: *backend_common
+    container_name: backend3
+    hostname: backend3
+  backend4:
+    <<: *backend_common
+    container_name: backend4
+    hostname: backend4
+  backend5:
+    <<: *backend_common
+    container_name: backend5
+    hostname: backend5
+
+  haproxy:
+    image: haproxy:3.0-alpine
+    container_name: haproxy
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+      - backend4
+      - backend5
+    ports:
+      - "8080:8080"   # L7 HTTP
+      - "8404:8404"   # stats
+    networks:
+      - lbnet
+    logging:
+      driver: k8s-file
+      options:
+        max-size: "1g"
+
+  syslog:
+    image: rsyslog/rsyslog-collector:latest
+    container_name: lb-syslog
+    volumes:
+      - ./rsyslog/rsyslog.conf:/etc/rsyslog.conf:ro
+      - ./logs:/var/log/haproxy
+      - ./logs:/var/log/rsyslog
+    networks:
+      - lbnet
+    # В мережі контейнерів 514 можна не publish-ити назовні, HAProxy шле всередині
+    # Але щоб було прозоро, можна залишити expose:
+    expose:
+      - "514/udp"
+    restart: unless-stopped
+
+networks:
+  lbnet:
+    driver: bridge
